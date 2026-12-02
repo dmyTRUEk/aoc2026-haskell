@@ -1,15 +1,4 @@
-import System.Environment (getArgs)
--- std:
-import Data.List
-import Data.Char
-import Data.Maybe
-import Data.Function
-import Data.Ord
-import Control.Monad
-import Control.Arrow
-import Debug.Trace -- for traceShowId
---
-import Data.List.Extra -- for dropEnd
+import MyExtra
 
 main :: IO ()
 main = do
@@ -18,10 +7,13 @@ main = do
     let input = dropEnd 1 text
     print (solve input)
 
-work :: Char -> Char -> Int
-work current search = succ $ fromJust $ elemIndex search $ tail $ dropWhile (/= current) "roygbvroygbv"
+dist :: Char -> Char -> Int
+dist current search = succ $ elemIndex' search $ after current "roygbvroygbv"
 -- roygbv
 
 solve :: String -> Int
-solve input = fst $ foldl (\(n, prev) el -> (n + work prev el, el) ) (0, 'r') input
+-- solve input = fst $ foldl (\(n, prev) el -> (n + dist prev el, el) ) (0, 'r') input
+-- solve input = sum $ zipWith dist ('r':input) input
+-- solve = sum . sigma (zipWith dist) ('r':)
+solve = sum . mapAdjacent dist . ('r':)
 
